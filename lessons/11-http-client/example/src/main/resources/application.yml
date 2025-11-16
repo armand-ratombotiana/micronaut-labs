@@ -1,0 +1,31 @@
+micronaut:
+  application:
+    name: lesson11-http-client
+  server:
+    port: ${PORT:8080}
+  http:
+    client:
+      # Default HTTP client configuration
+      read-timeout: 30s
+      connect-timeout: 10s
+      pool:
+        enabled: true
+        max-connections: 10
+      # Configuration for named clients
+      configuration:
+        github:
+          # GitHub API client configuration
+          urls:
+            - https://api.github.com
+          read-timeout: 15s
+          connect-timeout: 5s
+          pool:
+            enabled: true
+            max-connections: 5
+
+# Logging configuration
+logger:
+  levels:
+    example.micronaut.lesson11: DEBUG
+    io.micronaut.http.client: INFO
+    io.micronaut: INFO

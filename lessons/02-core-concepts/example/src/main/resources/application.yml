@@ -1,0 +1,10 @@
+micronaut:
+  application:
+    name: lesson02
+
+greeting:
+  custom-message: "Greetings from application.yml"
+
+logger:
+  levels:
+    example.micronaut.lesson02: INFO

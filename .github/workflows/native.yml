@@ -1,0 +1,96 @@
+name: Native Image Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: 'Lesson number to build (e.g., 01, 37)'
+        required: true
+        default: '37'
+
+jobs:
+  native-build:
+    name: Build Native Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '17'
+          distribution: 'graalvm-community'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: 'maven'
+
+      - name: Verify GraalVM installation
+        run: |
+          echo "GRAALVM_HOME: $GRAALVM_HOME"
+          echo "JAVA_HOME: $JAVA_HOME"
+          java -version
+          native-image --version
+
+      - name: Build Native Image for Lesson ${{ github.event.inputs.lesson }}
+        run: |
+          LESSON_DIR=$(find lessons -type d -name "${{ github.event.inputs.lesson }}-*" | head -1)
+
+          if [ -z "$LESSON_DIR" ]; then
+            echo "::error::Lesson ${{ github.event.inputs.lesson }} not found"
+            exit 1
+          fi
+
+          echo "Building native image for: $LESSON_DIR"
+
+          cd "$LESSON_DIR/example"
+
+          # Build native image
+          ./mvnw package -Dpackaging=native-image -DskipTests
+
+          # Test native binary
+          if [ -f "target/application" ]; then
+            echo "Native image built successfully"
+            ls -lh target/application
+          else
+            echo "::error::Native image not found"
+            exit 1
+          fi
+
+      - name: Upload Native Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-image-lesson-${{ github.event.inputs.lesson }}
+          path: lessons/*-*/example/target/application
+          retention-days: 7
+
+  native-test:
+    name: Test Native Image
+    needs: native-build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Native Binary
+        uses: actions/download-artifact@v4
+        with:
+          name: native-image-lesson-${{ github.event.inputs.lesson }}
+
+      - name: Make binary executable
+        run: chmod +x application
+
+      - name: Start native application
+        run: |
+          ./application &
+          APP_PID=$!
+          echo "Application started with PID: $APP_PID"
+
+          # Wait for startup
+          sleep 5
+
+          # Test health endpoint
+          curl -f http://localhost:8080/health || exit 1
+
+          # Kill application
+          kill $APP_PID
+
+          echo "Native image test completed successfully"

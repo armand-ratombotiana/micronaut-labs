@@ -1,0 +1,234 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "totalLessons": 50,
+    "totalQuestions": 250,
+    "lastUpdated": "2025-01-15"
+  },
+  "quizzes": [
+    {
+      "lessonId": "01",
+      "lessonName": "Introduction to Micronaut",
+      "questions": [
+        {
+          "id": "01-q1",
+          "type": "multiple-choice",
+          "question": "What command starts a Micronaut application using Maven?",
+          "choices": [
+            "mvn start",
+            "mvn micronaut:run",
+            "./mvnw mn:run",
+            "./mvnw exec:java"
+          ],
+          "correctAnswer": 2,
+          "explanation": "./mvnw mn:run uses the Micronaut Maven Plugin to run the application with hot reload support.",
+          "difficulty": "easy",
+          "tags": ["maven", "cli", "basics"]
+        },
+        {
+          "id": "01-q2",
+          "type": "multiple-choice",
+          "question": "Which annotation marks a controller in Micronaut?",
+          "choices": [
+            "@RestController",
+            "@Controller",
+            "@Component",
+            "@Service"
+          ],
+          "correctAnswer": 1,
+          "explanation": "@Controller is the Micronaut annotation for defining REST controllers.",
+          "difficulty": "easy",
+          "tags": ["annotations", "controllers", "basics"]
+        },
+        {
+          "id": "01-q3",
+          "type": "short-answer",
+          "question": "What is the main advantage of compile-time dependency injection in Micronaut?",
+          "correctAnswer": "Compile-time DI eliminates runtime reflection, resulting in faster startup times, lower memory usage, and better performance. It also provides compile-time validation of dependencies.",
+          "keywords": ["compile-time", "reflection", "startup", "memory", "performance"],
+          "explanation": "Micronaut's compile-time dependency injection is processed during build time, avoiding the overhead of runtime reflection used by traditional frameworks.",
+          "difficulty": "medium",
+          "tags": ["dependency-injection", "performance", "concepts"]
+        },
+        {
+          "id": "01-q4",
+          "type": "multiple-choice",
+          "question": "What is the default port for a Micronaut application?",
+          "choices": [
+            "80",
+            "3000",
+            "8080",
+            "9090"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Micronaut applications run on port 8080 by default (configurable in application.yml).",
+          "difficulty": "easy",
+          "tags": ["configuration", "basics"]
+        },
+        {
+          "id": "01-q5",
+          "type": "true-false",
+          "question": "Micronaut uses reflection-based dependency injection like Spring Boot.",
+          "correctAnswer": false,
+          "explanation": "False. Micronaut uses compile-time dependency injection via annotation processors, avoiding runtime reflection entirely.",
+          "difficulty": "easy",
+          "tags": ["dependency-injection", "concepts"]
+        }
+      ]
+    },
+    {
+      "lessonId": "02",
+      "lessonName": "Core Concepts - DI & Beans",
+      "questions": [
+        {
+          "id": "02-q1",
+          "type": "multiple-choice",
+          "question": "Which scope creates a single instance of a bean for the entire application lifetime?",
+          "choices": [
+            "@Prototype",
+            "@Singleton",
+            "@RequestScope",
+            "@Factory"
+          ],
+          "correctAnswer": 1,
+          "explanation": "@Singleton creates one instance that is shared across the application. This is the most common scope for services.",
+          "difficulty": "easy",
+          "tags": ["scopes", "dependency-injection", "beans"]
+        },
+        {
+          "id": "02-q2",
+          "type": "multiple-choice",
+          "question": "What annotation is used to inject dependencies in Micronaut?",
+          "choices": [
+            "@Autowired",
+            "@Inject",
+            "@Resource",
+            "@Dependency"
+          ],
+          "correctAnswer": 1,
+          "explanation": "@Inject is the standard JSR-330 annotation used by Micronaut for dependency injection.",
+          "difficulty": "easy",
+          "tags": ["dependency-injection", "annotations"]
+        },
+        {
+          "id": "02-q3",
+          "type": "multiple-choice",
+          "question": "Which lifecycle hook is called after bean construction and dependency injection?",
+          "choices": [
+            "@PreConstruct",
+            "@PostConstruct",
+            "@PreDestroy",
+            "@Init"
+          ],
+          "correctAnswer": 1,
+          "explanation": "@PostConstruct is invoked after the bean is constructed and all dependencies are injected, useful for initialization logic.",
+          "difficulty": "medium",
+          "tags": ["lifecycle", "beans", "annotations"]
+        },
+        {
+          "id": "02-q4",
+          "type": "short-answer",
+          "question": "What is a @Factory in Micronaut and when would you use it?",
+          "correctAnswer": "A @Factory is a class that produces beans using @Bean annotated methods. You use it when you need complex bean creation logic, need to create beans from third-party libraries, or want to conditionally create beans based on configuration.",
+          "keywords": ["factory", "beans", "creation", "third-party", "conditional"],
+          "explanation": "Factories provide a flexible way to create beans programmatically rather than using constructor injection.",
+          "difficulty": "medium",
+          "tags": ["factory", "beans", "patterns"]
+        },
+        {
+          "id": "02-q5",
+          "type": "true-false",
+          "question": "Constructor injection is preferred over field injection in Micronaut.",
+          "correctAnswer": true,
+          "explanation": "True. Constructor injection is preferred because it makes dependencies explicit, enables immutability, and simplifies testing.",
+          "difficulty": "easy",
+          "tags": ["dependency-injection", "best-practices"]
+        }
+      ]
+    },
+    {
+      "lessonId": "03",
+      "lessonName": "REST APIs",
+      "questions": [
+        {
+          "id": "03-q1",
+          "type": "multiple-choice",
+          "question": "Which annotation is used to validate request body parameters?",
+          "choices": [
+            "@Validate",
+            "@Valid",
+            "@Check",
+            "@Constraint"
+          ],
+          "correctAnswer": 1,
+          "explanation": "@Valid triggers validation of the annotated parameter using Bean Validation (JSR-380) constraints.",
+          "difficulty": "easy",
+          "tags": ["validation", "rest-api", "annotations"]
+        },
+        {
+          "id": "03-q2",
+          "type": "multiple-choice",
+          "question": "How do you handle exceptions globally in a Micronaut application?",
+          "choices": [
+            "Use try-catch in every controller",
+            "Create an @ExceptionHandler class",
+            "Implement ErrorHandler interface",
+            "Use @ControllerAdvice"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Create a class annotated with @Error or implement ExceptionHandler to handle exceptions globally across controllers.",
+          "difficulty": "medium",
+          "tags": ["error-handling", "rest-api", "exceptions"]
+        },
+        {
+          "id": "03-q3",
+          "type": "short-answer",
+          "question": "What HTTP status code should be returned when creating a new resource successfully?",
+          "correctAnswer": "201 Created. This indicates the request succeeded and a new resource was created. The Location header should contain the URI of the new resource.",
+          "keywords": ["201", "created", "resource", "location", "header"],
+          "explanation": "201 Created is the appropriate status for successful POST requests that create resources.",
+          "difficulty": "medium",
+          "tags": ["http", "rest-api", "status-codes"]
+        },
+        {
+          "id": "03-q4",
+          "type": "multiple-choice",
+          "question": "Which annotation extracts query parameters from the request URL?",
+          "choices": [
+            "@PathVariable",
+            "@RequestParam",
+            "@QueryValue",
+            "@Param"
+          ],
+          "correctAnswer": 2,
+          "explanation": "@QueryValue is the Micronaut annotation for binding query parameters to method arguments.",
+          "difficulty": "easy",
+          "tags": ["annotations", "rest-api", "parameters"]
+        },
+        {
+          "id": "03-q5",
+          "type": "true-false",
+          "question": "RESTful APIs should use verbs in endpoint paths (e.g., /getUser).",
+          "correctAnswer": false,
+          "explanation": "False. RESTful APIs should use nouns for resources and HTTP methods for actions (e.g., GET /users/123 instead of /getUser/123).",
+          "difficulty": "easy",
+          "tags": ["rest-api", "best-practices", "design"]
+        }
+      ]
+    }
+  ],
+  "scoringRubric": {
+    "passingScore": 80,
+    "grading": {
+      "90-100": "Excellent - Mastered the concept",
+      "80-89": "Good - Ready to proceed",
+      "70-79": "Fair - Review recommended",
+      "0-69": "Needs Improvement - Re-study required"
+    }
+  },
+  "instructions": {
+    "multipleChoice": "Select the best answer from the options provided.",
+    "shortAnswer": "Provide a concise answer covering the key concepts. Keywords should be included for full credit.",
+    "trueFalse": "Select True or False and understand the explanation."
+  }
+}

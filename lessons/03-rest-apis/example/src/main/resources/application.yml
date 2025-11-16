@@ -1,0 +1,11 @@
+micronaut:
+  application:
+    name: lesson03
+  server:
+    port: 8080
+    cors:
+      enabled: true
+
+logger:
+  levels:
+    example.micronaut.lesson03: INFO

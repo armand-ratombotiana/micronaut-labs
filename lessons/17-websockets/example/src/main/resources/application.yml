@@ -1,0 +1,9 @@
+micronaut:
+  application:
+    name: lesson17-websockets
+  server:
+    port: 8080
+
+logger:
+  levels:
+    example.micronaut.lesson17: DEBUG

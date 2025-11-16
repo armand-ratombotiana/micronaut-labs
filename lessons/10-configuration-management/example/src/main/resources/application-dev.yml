@@ -1,0 +1,13 @@
+# Development profile configuration
+app:
+  features:
+    enable-beta-features: true  # Enable beta features in dev
+
+database:
+  url: jdbc:h2:mem:devdb
+  username: dev
+  password: dev123
+
+logger:
+  levels:
+    example.micronaut.lesson10: TRACE  # More verbose logging in dev

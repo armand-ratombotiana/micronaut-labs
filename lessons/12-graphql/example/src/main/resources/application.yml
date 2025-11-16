@@ -1,0 +1,20 @@
+micronaut:
+  application:
+    name: lesson12-graphql
+  server:
+    port: ${PORT:8080}
+
+# GraphQL configuration
+graphql:
+  enabled: true
+  graphiql:
+    enabled: true
+    path: /graphiql
+  path: /graphql
+
+# Logging configuration
+logger:
+  levels:
+    example.micronaut.lesson12: DEBUG
+    io.micronaut: INFO
+    graphql: INFO

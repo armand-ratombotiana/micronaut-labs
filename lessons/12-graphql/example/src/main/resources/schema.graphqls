@@ -1,0 +1,101 @@
+# GraphQL Schema for Book Library API
+#
+# This schema defines the types, queries, and mutations available
+# in the GraphQL API.
+
+# Scalar types (built-in)
+# - ID: Unique identifier
+# - String: Text
+# - Int: Integer number
+# - Float: Decimal number
+# - Boolean: true/false
+
+# Custom scalar for decimal values
+scalar BigDecimal
+
+# Author type - represents an author entity
+type Author {
+    id: ID!
+    name: String!
+    email: String
+    bio: String
+    country: String
+    books: [Book!]!
+}
+
+# Book type - represents a book entity
+type Book {
+    id: ID!
+    title: String!
+    authorId: ID!
+    author: Author
+    isbn: String!
+    price: BigDecimal!
+    pages: Int!
+    genre: String
+    publishedYear: Int
+}
+
+# Input type for creating a new author
+input CreateAuthorInput {
+    name: String!
+    email: String
+    bio: String
+    country: String
+}
+
+# Input type for creating a new book
+input CreateBookInput {
+    title: String!
+    authorId: ID!
+    isbn: String!
+    price: BigDecimal!
+    pages: Int!
+    genre: String
+    publishedYear: Int
+}
+
+# Query type - defines all read operations
+type Query {
+    # Get all books
+    books: [Book!]!
+
+    # Get a single book by ID
+    book(id: ID!): Book
+
+    # Search books by title keyword
+    searchBooks(keyword: String!): [Book!]!
+
+    # Get books by genre
+    booksByGenre(genre: String!): [Book!]!
+
+    # Get all authors
+    authors: [Author!]!
+
+    # Get a single author by ID
+    author(id: ID!): Author
+
+    # Search authors by name keyword
+    searchAuthors(keyword: String!): [Author!]!
+}
+
+# Mutation type - defines all write operations
+type Mutation {
+    # Create a new book
+    createBook(input: CreateBookInput!): Book!
+
+    # Delete a book by ID
+    deleteBook(id: ID!): Boolean!
+
+    # Create a new author
+    createAuthor(input: CreateAuthorInput!): Author!
+
+    # Delete an author by ID
+    deleteAuthor(id: ID!): Boolean!
+}
+
+# Schema definition - entry points for the API
+schema {
+    query: Query
+    mutation: Mutation
+}

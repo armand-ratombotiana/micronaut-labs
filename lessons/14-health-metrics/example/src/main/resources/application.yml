@@ -1,0 +1,94 @@
+micronaut:
+  application:
+    name: lesson14-health-metrics
+    version: 1.0.0
+    description: Health Checks and Metrics Example
+
+  server:
+    port: ${PORT:8080}
+
+  # Management endpoints configuration
+  management:
+    endpoints:
+      enabled: true
+
+      # Health endpoint
+      health:
+        enabled: true
+        sensitive: false
+        details-visible: ANONYMOUS
+
+      # Metrics endpoint
+      metrics:
+        enabled: true
+        sensitive: false
+        export:
+          prometheus:
+            enabled: true
+            step: PT1M
+            descriptions: true
+
+      # Info endpoint
+      info:
+        enabled: true
+        sensitive: false
+
+      # Additional useful endpoints
+      loggers:
+        enabled: true
+        sensitive: true
+
+      beans:
+        enabled: true
+        sensitive: true
+
+      env:
+        enabled: true
+        sensitive: true
+
+# Application info (shown in /info endpoint)
+info:
+  app:
+    name: ${micronaut.application.name}
+    version: ${micronaut.application.version}
+    description: ${micronaut.application.description}
+  build:
+    java:
+      version: ${java.version}
+  custom:
+    feature: "Health Checks and Metrics"
+    lesson: 14
+
+# Health check configuration
+health:
+  database:
+    enabled: true
+  external-service:
+    enabled: true
+
+# Metrics configuration
+metrics:
+  enabled: true
+  binders:
+    jvm:
+      enabled: true
+    web:
+      enabled: true
+    system:
+      enabled: true
+    uptime:
+      enabled: true
+    processor:
+      enabled: true
+    files:
+      enabled: true
+    logback:
+      enabled: true
+
+# Logging
+logger:
+  levels:
+    example.micronaut.lesson14: DEBUG
+    io.micronaut.health: INFO
+    io.micronaut.management: INFO
+    io.micrometer: INFO

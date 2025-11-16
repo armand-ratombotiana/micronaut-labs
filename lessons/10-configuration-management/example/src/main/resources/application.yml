@@ -1,0 +1,32 @@
+micronaut:
+  application:
+    name: lesson10-configuration-management
+  server:
+    port: ${PORT:8080}
+
+# Application configuration
+app:
+  name: Configuration Demo App
+  version: ${APP_VERSION:1.0.0}
+  features:
+    enable-beta-features: false
+    enable-metrics: true
+    enable-caching: true
+  api:
+    base-url: ${API_BASE_URL:http://localhost:8080}
+    timeout: 30
+    max-retries: 3
+
+# Database configuration
+database:
+  url: ${DATABASE_URL:jdbc:h2:mem:testdb}
+  username: ${DATABASE_USER:sa}
+  password: ${DATABASE_PASSWORD:}
+  driver: org.h2.Driver
+  max-pool-size: 10
+  min-pool-size: 2
+
+logger:
+  levels:
+    example.micronaut.lesson10: DEBUG
+    io.micronaut: INFO

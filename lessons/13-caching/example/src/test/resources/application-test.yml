@@ -1,0 +1,31 @@
+# Test profile configuration
+micronaut:
+  application:
+    name: lesson13-caching-test
+  server:
+    port: -1  # Random port for tests
+
+  caches:
+    product-by-id:
+      caffeine:
+        maximum-size: 100
+        expire-after-write: 10m
+        record-stats: true
+
+    products-all:
+      caffeine:
+        maximum-size: 1
+        expire-after-write: 5m
+        record-stats: true
+
+    products-by-category:
+      caffeine:
+        maximum-size: 50
+        expire-after-write: 10m
+        record-stats: true
+
+# Logging configuration for tests
+logger:
+  levels:
+    example.micronaut.lesson13: INFO
+    io.micronaut.cache: WARN

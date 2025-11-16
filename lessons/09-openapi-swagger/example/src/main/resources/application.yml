@@ -1,0 +1,22 @@
+micronaut:
+  application:
+    name: lesson09-openapi-swagger
+  server:
+    port: 8080
+  router:
+    static-resources:
+      swagger:
+        paths: classpath:META-INF/swagger
+        mapping: /swagger/**
+      swagger-ui:
+        paths: classpath:META-INF/swagger/views/swagger-ui
+        mapping: /swagger-ui/**
+
+# OpenAPI configuration
+openapi:
+  enabled: true
+
+logger:
+  levels:
+    example.micronaut.lesson09: DEBUG
+    io.micronaut: INFO

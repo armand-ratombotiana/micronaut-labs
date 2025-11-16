@@ -1,0 +1,10 @@
+micronaut:
+  application:
+    name: lesson08-testing-strategies
+  server:
+    port: 8080
+
+logger:
+  levels:
+    example.micronaut.lesson08: DEBUG
+    io.micronaut: INFO

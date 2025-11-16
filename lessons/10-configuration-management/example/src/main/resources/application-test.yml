@@ -1,0 +1,15 @@
+# Test profile configuration
+app:
+  name: Test Application
+  features:
+    enable-beta-features: false
+    enable-metrics: false  # Disable metrics in tests
+
+database:
+  url: jdbc:h2:mem:testdb
+  username: test
+  password: test
+
+logger:
+  levels:
+    example.micronaut.lesson10: INFO  # Reduce noise in tests

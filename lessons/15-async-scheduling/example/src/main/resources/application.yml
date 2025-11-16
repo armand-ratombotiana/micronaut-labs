@@ -1,0 +1,16 @@
+micronaut:
+  application:
+    name: lesson15-async-scheduling
+  server:
+    port: 8080
+  executors:
+    scheduled:
+      type: scheduled
+      core-pool-size: 2
+    io:
+      type: fixed
+      n-threads: 10
+
+logger:
+  levels:
+    example.micronaut.lesson15: DEBUG

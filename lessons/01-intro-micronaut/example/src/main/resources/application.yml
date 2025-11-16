@@ -1,0 +1,9 @@
+micronaut:
+  application:
+    name: lesson01
+  server:
+    port: 8080
+
+logger:
+  levels:
+    example.micronaut.lesson01: INFO

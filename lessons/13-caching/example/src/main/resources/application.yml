@@ -1,0 +1,48 @@
+micronaut:
+  application:
+    name: lesson13-caching
+  server:
+    port: ${PORT:8080}
+
+  # Caching configuration
+  caches:
+    # Cache for individual products by ID
+    product-by-id:
+      # Caffeine cache configuration
+      caffeine:
+        maximum-size: 100          # Max entries in cache
+        expire-after-write: 10m    # Cache entries expire after 10 minutes
+        record-stats: true         # Enable cache statistics
+
+    # Cache for all products list
+    products-all:
+      caffeine:
+        maximum-size: 1            # Only one entry (the complete list)
+        expire-after-write: 5m     # Shorter TTL for list cache
+        record-stats: true
+
+    # Cache for products by category
+    products-by-category:
+      caffeine:
+        maximum-size: 50           # Up to 50 different categories
+        expire-after-write: 10m
+        record-stats: true
+
+# Redis configuration (optional - disabled by default)
+redis:
+  uri: redis://localhost:6379
+  # Uncomment to enable Redis caching instead of Caffeine
+  # caches:
+  #   product-by-id:
+  #     expire-after-write: 10m
+  #   products-all:
+  #     expire-after-write: 5m
+  #   products-by-category:
+  #     expire-after-write: 10m
+
+# Logging configuration
+logger:
+  levels:
+    example.micronaut.lesson13: DEBUG
+    io.micronaut.cache: DEBUG
+    io.micronaut: INFO

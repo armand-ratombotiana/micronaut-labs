@@ -1,0 +1,15 @@
+micronaut:
+  application:
+    name: lesson16-file-upload
+  server:
+    port: 8080
+    # File upload configuration
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      disk: true
+      threshold: 1MB
+
+logger:
+  levels:
+    example.micronaut.lesson16: DEBUG

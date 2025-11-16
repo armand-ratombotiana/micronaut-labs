@@ -1,0 +1,31 @@
+micronaut:
+  application:
+    name: lesson06-messaging-kafka
+  server:
+    port: 8080
+
+# Kafka configuration
+kafka:
+  bootstrap:
+    servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+  # Producer configuration
+  producers:
+    default:
+      key.serializer: org.apache.kafka.common.serialization.StringSerializer
+      value.serializer: io.micronaut.configuration.kafka.serde.JsonSerializer
+      acks: all
+      retries: 3
+
+  # Consumer configuration
+  consumers:
+    default:
+      key.deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value.deserializer: io.micronaut.configuration.kafka.serde.JsonDeserializer
+      auto.offset.reset: earliest
+      enable.auto.commit: true
+
+logger:
+  levels:
+    example.micronaut.lesson06: DEBUG
+    org.apache.kafka: INFO

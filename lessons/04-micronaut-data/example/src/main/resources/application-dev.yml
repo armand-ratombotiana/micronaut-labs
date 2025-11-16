@@ -1,0 +1,28 @@
+# Development profile - uses H2 in-memory database with web console
+datasources:
+  default:
+    url: jdbc:h2:mem:devDb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+    dialect: H2
+
+jpa:
+  default:
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: create-drop
+        show_sql: true
+        format_sql: true
+
+# Enable H2 console for development (accessible at http://localhost:8080/h2-console)
+h2:
+  console:
+    enabled: true
+    path: /h2-console
+
+logger:
+  levels:
+    example.micronaut.lesson04: DEBUG
+    org.hibernate.SQL: DEBUG

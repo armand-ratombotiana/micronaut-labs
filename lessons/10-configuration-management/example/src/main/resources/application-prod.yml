@@ -1,0 +1,18 @@
+# Production profile configuration
+app:
+  features:
+    enable-beta-features: false  # Disable beta features in production
+    enable-metrics: true
+
+database:
+  url: ${DATABASE_URL}  # Must be provided via environment variable
+  username: ${DATABASE_USER}
+  password: ${DATABASE_PASSWORD}
+  driver: org.postgresql.Driver
+  max-pool-size: 20
+  min-pool-size: 5
+
+logger:
+  levels:
+    example.micronaut.lesson10: INFO  # Less verbose in production
+    io.micronaut: WARN

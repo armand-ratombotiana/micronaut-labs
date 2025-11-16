@@ -1,0 +1,23 @@
+micronaut:
+  application:
+    name: lesson07-security-jwt
+  server:
+    port: 8080
+
+  security:
+    authentication: bearer
+    token:
+      jwt:
+        signatures:
+          secret:
+            generator:
+              secret: ${JWT_SECRET:pleaseChangeThisSecretKeyInProductionUseEnvironmentVariable}
+              jws-algorithm: HS256
+        generator:
+          access-token:
+            expiration: 3600  # 1 hour
+
+logger:
+  levels:
+    example.micronaut.lesson07: DEBUG
+    io.micronaut.security: INFO

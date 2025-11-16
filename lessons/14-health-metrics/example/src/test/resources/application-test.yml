@@ -1,0 +1,20 @@
+micronaut:
+  application:
+    name: lesson14-health-metrics-test
+  server:
+    port: -1
+
+  management:
+    endpoints:
+      enabled: true
+      health:
+        enabled: true
+        details-visible: ANONYMOUS
+      metrics:
+        enabled: true
+      info:
+        enabled: true
+
+logger:
+  levels:
+    example.micronaut.lesson14: INFO
